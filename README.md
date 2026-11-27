@@ -36,6 +36,8 @@ bugs fixed:
 	- leader/soldier rifle2 can now hit moving targets (cannonball -> arrow)
 	- hero5 add LongRange entitycategory (now affected by drakes aura)
 	- archery2/barracks2 fixed training time (same as lvl1, was higher before)
+	- added repair slots and techs to CB buildings (by robbi)
+	- towers take siege cannon damage
 - lua:
 	- enabled tavern eater tab
 	- soldier display in leader UI
@@ -53,3 +55,5 @@ bugs fixed:
 		- archery tech TT matches effect
 		- uni standingarmy/tactics TT unlocks formations
 		- PB_GunsmithWorkshop1 name
+- other
+	- added selection videos for several CU/CB entities
