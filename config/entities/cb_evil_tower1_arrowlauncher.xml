@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/mcb5637/s5xmlschema/master/entity.xsd">
+	<Logic classname="EGL::CGLEEntityProps" xsi:type="EGL__CGLEEntityProps" classid="0x23962d3d">
+        <Class>EGL::CGLEEntity</Class>
+        <Category>MilitaryBuilding</Category>
+        <Category>Military</Category>
+        <Category>Cannon</Category>
+        <ApproachPos>
+            <X>0.000000e+000</X>
+            <Y>0.000000e+000</Y>
+        </ApproachPos>
+        <ApproachR>0.000000e+000</ApproachR>
+        <Blocked1>
+            <X>0.000000e+000</X>
+            <Y>0.000000e+000</Y>
+        </Blocked1>
+        <Blocked2>
+            <X>0.000000e+000</X>
+            <Y>0.000000e+000</Y>
+        </Blocked2>
+        <SnapTolerance>3.000000e+001</SnapTolerance>
+        <CanFloat>false</CanFloat>
+        <CanDrown>true</CanDrown>
+        <MapFileDontSave>true</MapFileDontSave>
+        <Race></Race>
+        <NeedsPlayer>false</NeedsPlayer>
+        <ForceNoPlayer>false</ForceNoPlayer>
+        <MaxHealth>100</MaxHealth>
+        <Models>
+            <Model></Model>
+        </Models>
+        <AdjustWalkAnimSpeed>false</AdjustWalkAnimSpeed>
+        <Exploration>3.000000e+001</Exploration>
+        <ExperiencePoints>0</ExperiencePoints>
+        <Visible>false</Visible>
+        <AccessCategory>AccessCategorySettler</AccessCategory>
+        <DoNotExecute>false</DoNotExecute>
+        <DeleteWhenBuiltOn>true</DeleteWhenBuiltOn>
+        <DividesTwoSectors>false</DividesTwoSectors>
+    </Logic>
+    <Display classname="ED::CDisplayEntityProps" xsi:type="ED__CDisplayEntityProps" classid="0x20e25c5d">
+        <Class>GD::CDisplaySettler</Class>
+        <Model>PB_Tower2_Ballista</Model>
+        <Model2></Model2>
+        <Model3></Model3>
+        <Model4></Model4>
+        <DrawPlayerColor>false</DrawPlayerColor>
+        <CastShadow>true</CastShadow>
+        <RenderInFoW>false</RenderInFoW>
+        <HighQualityOnly>false</HighQualityOnly>
+        <MapEditor_Rotatable>true</MapEditor_Rotatable>
+        <MapEditor_Placeable>true</MapEditor_Placeable>
+    </Display>
+    <Behavior>
+        <Logic classname="GGL::CAutoCannonBehaviorProps" xsi:type="GGL__CAutoCannonBehaviorProps" classid="0x5b6bd62d">
+            <Class>GGL::CAutoCannonBehavior</Class>
+            <NumberOfShots>0</NumberOfShots>
+            <RotationSpeed>2.000000e+001</RotationSpeed>
+            <CannonBallEffectType>FXArrow</CannonBallEffectType>
+            <ImpactEffectType></ImpactEffectType>
+            <ReloadTime>500</ReloadTime>
+            <MaxAttackRange>2.800000e+003</MaxAttackRange>
+            <MinRange>2.000000e+002</MinRange>
+            <DamageClass>DC_Chaos</DamageClass>
+            <DamageAmount>20</DamageAmount>
+            <DamageRange>3.000000e+002</DamageRange>
+            <BattleTaskList>TL_BATTLE_BALISTATOWER</BattleTaskList>
+            <SelfDestructTaskList></SelfDestructTaskList>
+            <ProjectileOffsetRight>0.000000e+000</ProjectileOffsetRight>
+            <ProjectileOffsetFront>1.000000e+002</ProjectileOffsetFront>
+        </Logic>
+        <Display classname="ED::CBehaviorProps"   xsi:type="ED__CBehaviorProps"   classid="0x1f78996d">
+            <Class>ED::CDisplayBehaviorMovement</Class>
+        </Display>
+    </Behavior>
+    <Behavior>
+        <Logic classname="GGL::CGLBehaviorPropsDying" xsi:type="GGL__CGLBehaviorPropsDying" classid="0x7653c1d">
+            <Class>GGL::CGLBehaviorDying</Class>
+            <DyingTaskList></DyingTaskList>
+        </Logic>
+    </Behavior>
+</root>
