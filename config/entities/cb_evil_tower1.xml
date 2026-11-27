@@ -135,7 +135,7 @@
             <Category></Category>
         </Upgrade>
         <UpgradeSite>ZB_UpgradeSiteTower1</UpgradeSite>
-        <ArmorClass>ArmorClassJerkin</ArmorClass>
+        <ArmorClass>ArmorClassTower</ArmorClass>
         <ArmorAmount>6</ArmorAmount>
         <MilitaryInfo>
             <LeaderLimit>0</LeaderLimit>

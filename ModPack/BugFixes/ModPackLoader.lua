@@ -291,6 +291,9 @@ ModLoader.BugFixes = {
 			"FXFireLo",
 			"FXLightning",
 		},
+		ArmorClasses = {
+			"ArmorClassTower",
+		},
 	},
 	Settings = {
 		Reload = true,
@@ -301,6 +304,41 @@ ModLoader.BugFixes = {
 ---gets called on loading your ModPack.
 ---@param mp ModpackDesc
 function ModLoader.BugFixes.Init(mp)
+	do
+		---@type table<string,CDamageClass>
+		local dcl = {}
+		ModLoader.BugFixes.Manifest.DamageClasses = dcl
+		for k, v in pairs(DamageClasses) do
+			local jer = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassJerkin)
+			local fort = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassFortification)
+			dcl[k] = {
+				ObjectClassName = "CppLogic::Mod::Config::DamageClassExt",
+				ArmorClassNoneFactor = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassNone),
+				ArmorClassJerkinFactor = jer,
+				ArmorClassLeatherFactor = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassLeather),
+				ArmorClassIronFactor = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassIron),
+				ArmorClassFortificationFactor = fort,
+				ArmorClassHeroFactor = CppLogic.Logic.GetDamageFactor(v, ArmorClasses.ArmorClassHero),
+				ArmorClassFurFactor = 0,
+				ExtraArmorClass = {
+					{
+						ArmorClass = "ArmorClassTower",
+						Factor = math.max(jer, fort),
+					},
+				},
+			}
+		end
+
+		dcl.DC_Strike.ArmorClassFurFactor = 0.9
+		dcl.DC_Pierce.ArmorClassFurFactor = 0.9
+		dcl.DC_Chaos.ArmorClassFurFactor = 0.7
+		dcl.DC_Siege.ArmorClassFurFactor = 0.2
+		dcl.DC_Hero.ArmorClassFurFactor = 0.8
+		if DamageClasses.DC_Evil then
+			dcl.DC_Evil.ArmorClassFurFactor = 1
+			dcl.DC_Bullet.ArmorClassFurFactor = 1.5
+		end
+	end
 	--- remove every entry not already existing (so it can safely be loaded in base)
 	ModLoader.BugFixes.ClearInvalidEntries(ModLoader.BugFixes.Manifest.EntityTypes, Entities)
 	ModLoader.BugFixes.ClearInvalidEntries(ModLoader.BugFixes.Manifest.TaskLists, TaskLists)
@@ -334,17 +372,6 @@ function ModLoader.BugFixes.Init(mp)
 		table.insert(ModLoader.Manifest.TaskListMerges, m)
 	end
 
-	-- do it here, so any manifest change can override it again
-	CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Strike, ArmorClasses.ArmorClassFur, 0.9)
-	CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Pierce, ArmorClasses.ArmorClassFur, 0.9)
-	CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Chaos, ArmorClasses.ArmorClassFur, 0.7)
-	CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Siege, ArmorClasses.ArmorClassFur, 0.2)
-	CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Hero, ArmorClasses.ArmorClassFur, 0.8)
-	if DamageClasses.DC_Evil then
-		CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Evil, ArmorClasses.ArmorClassFur, 1)
-		CppLogic.Logic.SetDamageFactor(DamageClasses.DC_Bullet, ArmorClasses.ArmorClassFur, 1.5)
-	end
-	CppLogic.ModLoader.SetDamageclassesToReload()
 	mp.RedirectLayer = CppLogic.ModLoader.CreateModpackRedirectLayer("S5BugfixesRedirect")
 	mp.RedirectLayer:Set("graphics\\models\\CU_Barbarian_Hero.dff", "graphics\\models\\CU_Barbarian_LeaderClub1.dff")
 
@@ -358,7 +385,7 @@ end
 ---@param ... string
 function ModLoader.BugFixes.ClearInvalidEntries(mf, list, ...)
 	local function except(s)
-		for _,e in ipairs(arg) do
+		for _, e in ipairs(arg) do
 			if e == s then
 				return true
 			end

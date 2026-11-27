@@ -130,7 +130,7 @@
 			<Type></Type>
 			<Category>DarkTower</Category>
 		</Upgrade>
-		<ArmorClass>ArmorClassJerkin</ArmorClass>
+		<ArmorClass>ArmorClassTower</ArmorClass>
 		<ArmorAmount>6</ArmorAmount>
 		<CollapseTime>1.000000e+000</CollapseTime>
 		<Convertible>true</Convertible>

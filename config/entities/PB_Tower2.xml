@@ -130,7 +130,7 @@
 			<Category>Tower</Category>
 		</Upgrade>
 		<UpgradeSite>ZB_UpgradeSiteTower1</UpgradeSite>
-		<ArmorClass>ArmorClassJerkin</ArmorClass>
+		<ArmorClass>ArmorClassTower</ArmorClass>
 		<ArmorAmount>6</ArmorAmount>
 		<CollapseTime>1.000000e+000</CollapseTime>
 		<Convertible>true</Convertible>

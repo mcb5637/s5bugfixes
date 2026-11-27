@@ -11,6 +11,7 @@
 		<Tooltip>Prevents canceling reload time.</Tooltip>
 		<Options>true</Options>
 		<Options>false</Options>
+		<UI>false</UI>
 	</Settings>
 	<Settings>
 		<Key>Upgrade</Key>
@@ -18,11 +19,12 @@
 		<Tooltip>Changes the Conditions for HQ upgrade 2 to count distinct refiner upgrade categories instead of building types.</Tooltip>
 		<Options>true</Options>
 		<Options>false</Options>
+		<UI>false</UI>
 	</Settings>
 	<DataMod>true</DataMod>
 	<ScriptMod>true</ScriptMod>
 	<MainmenuMod>false</MainmenuMod>
-	<KeepArchive>false</KeepArchive>
+	<KeepArchive>true</KeepArchive>
 	<UserRequestable>true</UserRequestable>
 	<ScriptLib>false</ScriptLib>
 	<UpdateURL>https://github.com/mcb5637/s5bugfixes/releases/latest/download/BugFixes.bba</UpdateURL>
