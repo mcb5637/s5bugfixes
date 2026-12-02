@@ -337,6 +337,8 @@ function ModLoader.BugFixes.Init(mp)
 		if DamageClasses.DC_Evil then
 			dcl.DC_Evil.ArmorClassFurFactor = 1
 			dcl.DC_Bullet.ArmorClassFurFactor = 1.5
+
+			dcl.DC_Bullet.ExtraArmorClass[1].Factor = 1
 		end
 	end
 	--- remove every entry not already existing (so it can safely be loaded in base)
