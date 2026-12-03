@@ -93,17 +93,20 @@ function ModBugfixes.InitUI()
 
 	if XGUIEng.GetWidgetID("Thief_RechargePlaceExplosives") ~= 0 then
 		CppLogic.UI.WidgetOverrideUpdateFunc("Thief_RechargePlaceExplosives",
-			function() ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityPlaceKeg, "Thief_PlaceExplosives", Technologies.T_ThiefSabotage) end)
+											 function() ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityPlaceKeg, "Thief_PlaceExplosives", Technologies.T_ThiefSabotage) end)
 		CppLogic.UI.WidgetOverrideUpdateFunc("Thief_PlaceExplosives", function() end)
 		CppLogic.UI.WidgetSetUpdateManualFlag("Thief_PlaceExplosives", true)
 
 		CppLogic.UI.WidgetOverrideUpdateFunc("Scout_RechargeTorches",
-			function() ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityScoutTorches, "Scout_Torches", Technologies.T_ScoutTorches) end)
+											 function() ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityScoutTorches, "Scout_Torches", Technologies.T_ScoutTorches) end)
 		CppLogic.UI.WidgetOverrideUpdateFunc("Scout_Torches", function() end)
 		CppLogic.UI.WidgetSetUpdateManualFlag("Scout_Torches", true)
 
 		CppLogic.UI.WidgetOverrideUpdateFunc("Scout_RechargeFindResources",
-			function() ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityScoutFindResources, "Scout_FindResources", Technologies.T_ScoutFindResources) end)
+											 function()
+												 ModBugfixes.GUIUpdate_HeroAbilityEx(Abilities.AbilityScoutFindResources, "Scout_FindResources",
+																					 Technologies.T_ScoutFindResources)
+											 end)
 		CppLogic.UI.WidgetOverrideUpdateFunc("Scout_FindResources", function() end)
 		CppLogic.UI.WidgetSetUpdateManualFlag("Scout_FindResources", true)
 	end
@@ -124,6 +127,17 @@ function ModBugfixes.GUIUpdate_GroupStrengthOverride()
 	end
 end
 
+---@param id number
+---@return boolean
+function ModBugfixes.EntityHasFormations(id)
+	return Logic.IsEntityInCategory(id, EntityCategories.Military) == 1
+		and Logic.IsEntityInCategory(id, EntityCategories.Cannon) == 0
+		and Logic.IsEntityInCategory(id, EntityCategories.CavalryHeavy) == 0
+		and Logic.IsEntityInCategory(id, EntityCategories.CavalryLight) == 0
+		and Logic.IsHero(id) == 0
+		and Logic.LeaderGetMaxNumberOfSoldiers(id) > 0
+end
+
 function ModBugfixes.GameCallback_GUI_SelectionChangedOverride()
 	ModBugfixes.GameCallback_GUI_SelectionChanged()
 
@@ -142,8 +156,19 @@ function ModBugfixes.GameCallback_GUI_SelectionChangedOverride()
 			XGUIEng.ShowWidget(gvGUI_WidgetID.ActivateOvertimes, 0)
 			XGUIEng.ShowWidget(gvGUI_WidgetID.QuitOvertimes, 0)
 		end
-	elseif Logic.IsLeader(e) == 1 and Logic.GetEntityType(e) ~= Entities.PU_BattleSerf then
-		XGUIEng.ShowWidget("Commands_Leader", 1)
+	elseif Logic.IsLeader(e) == 1 and Logic.IsHero(e) == 0 then
+		local form = false
+		for _, id in ipairs{GUI.GetSelectedEntities()} do
+			if ModBugfixes.EntityHasFormations(id) then
+				form = true
+			end
+		end
+		if form then
+			XGUIEng.ShowWidget("Commands_Leader", 1) -- fix broken battleserf hide
+			XGUIEng.ShowWidget(gvGUI_WidgetID.SelectionLeader, 1)
+		else
+			XGUIEng.ShowWidget(gvGUI_WidgetID.SelectionLeader, 0)
+		end
 	end
 end
 
@@ -247,7 +272,9 @@ function ModBugfixes.GUIAction_ChangeFormation(form)
 		return
 	end
 	for _, id in ipairs{GUI.GetSelectedEntities()} do
-		GUI.LeaderChangeFormationType(id, form)
+		if ModBugfixes.EntityHasFormations(id) then
+			GUI.LeaderChangeFormationType(id, form)
+		end
 	end
 	GUI.SendChangeFormationFeedbackEvent(form)
 end
@@ -270,7 +297,7 @@ function ModBugfixes.GUIAction_Command(cmd)
 	end
 
 	if fun then
-		for _,id in ipairs{GUI.GetSelectedEntities()} do
+		for _, id in ipairs{GUI.GetSelectedEntities()} do
 			fun(id)
 		end
 	end
@@ -280,28 +307,28 @@ ModBugfixes.STT = {}
 function ModBugfixes.STT.de()
 	-- Erec (dadurch statt dadruch)
 	CppLogic.Logic.SetStringTableText("MenuHero4/command_auraofwar",
-		"@color:180,180,180,255 Aura der Stärke @cr @color:255,255,255,255 Erec ruft seine Männer zur Disziplin auf. Sie schlagen dadurch härter zu.")
+									  "@color:180,180,180,255 Aura der Stärke @cr @color:255,255,255,255 Erec ruft seine Männer zur Disziplin auf. Sie schlagen dadurch härter zu.")
 	-- Meisterschütze (Schützen laufen jetzt schneller)
 	CppLogic.Logic.SetStringTableText("MenuArchery/BetterTrainingArchery_disabled",
-		"@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 @color:255,204,51,255 benötigt: @color:255,255,255,255 Schießanlage @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schützen und Scharfschützen laufen schneller.")
+									  "@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 @color:255,204,51,255 benötigt: @color:255,255,255,255 Schießanlage @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schützen und Scharfschützen laufen schneller.")
 	CppLogic.Logic.SetStringTableText("MenuArchery/BetterTrainingArchery_normal",
-		"@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schützen und Scharfschützen laufen schneller.")
+									  "@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schützen und Scharfschützen laufen schneller.")
 	CppLogic.Logic.SetStringTableText("MenuArchery/BetterTrainingArchery_researched",
-		"@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 Eure Schützen und Scharfschützen sind nun meisterhafte Läufer!")
+									  "@color:180,180,180,255 Meisterschütze @cr @color:255,255,255,255 Eure Schützen und Scharfschützen sind nun meisterhafte Läufer!")
 	-- Stehendes Heer (Schaltet keine Formation mehr frei)
 	CppLogic.Logic.SetStringTableText("MenuUniversity/StandingArmy_disabled",
-		"@color:180,180,180,255 Stehendes Heer  @cr @color:255,204,51,255 benötigt: @color:255,255,255,255 Wehrpflicht, Festung @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schießplatz, Dario Statue")
+									  "@color:180,180,180,255 Stehendes Heer  @cr @color:255,204,51,255 benötigt: @color:255,255,255,255 Wehrpflicht, Festung @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schießplatz, Dario Statue")
 	CppLogic.Logic.SetStringTableText("MenuUniversity/StandingArmy_normal",
-		"@color:180,180,180,255 Stehendes Heer  @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schießplatz, Dario Statue")
+									  "@color:180,180,180,255 Stehendes Heer  @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Schießplatz, Dario Statue")
 	CppLogic.Logic.SetStringTableText("MenuUniversity/StandingArmy_researched",
-		"@color:180,180,180,255 Stehendes Heer  @cr @color:255,255,255,255 Nun könnt Ihr Schießplätze bauen und dort Schützen rekrutieren.")
+									  "@color:180,180,180,255 Stehendes Heer  @cr @color:255,255,255,255 Nun könnt Ihr Schießplätze bauen und dort Schützen rekrutieren.")
 	-- Taktiken (Schaltet Formationen frei)
 	CppLogic.Logic.SetStringTableText("MenuUniversity/Tactics_disabled",
-		"@color:180,180,180,255 Taktiken  @cr @color:255,204,51,255 benötigt: @color:255,255,255,255 Stehendes Heer, Universität @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Stall, taktische Karte, Obelisk, Kampfformationen")
+									  "@color:180,180,180,255 Taktiken  @cr @color:255,204,51,255 benötigt: @color:255,255,255,255 Stehendes Heer, Universität @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Stall, taktische Karte, Obelisk, Kampfformationen")
 	CppLogic.Logic.SetStringTableText("MenuUniversity/Tactics_normal",
-		"@color:180,180,180,255 Taktiken  @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Stall, taktische Karte, Obelisk, Kampfformationen")
+									  "@color:180,180,180,255 Taktiken  @cr @color:255,204,51,255 ermöglicht: @color:255,255,255,255 Stall, taktische Karte, Obelisk, Kampfformationen")
 	CppLogic.Logic.SetStringTableText("MenuUniversity/Tactics_researched",
-		"@color:180,180,180,255 Taktiken  @cr @color:255,255,255,255 Nun könnt Ihr Ställe für berittenen Einheiten bauen. Benutzt auch die taktische Karte und neue Formationen um in der Schlacht erfolgreich zu sein.")
+									  "@color:180,180,180,255 Taktiken  @cr @color:255,255,255,255 Nun könnt Ihr Ställe für berittenen Einheiten bauen. Benutzt auch die taktische Karte und neue Formationen um in der Schlacht erfolgreich zu sein.")
 	-- büchsenmacherERei
 	CppLogic.Logic.SetStringTableText("names/PB_GunsmithWorkshop1", "Büchsen @bs macherei")
 end
