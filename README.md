@@ -49,6 +49,7 @@ bugs fixed:
 	- ballista/cannon towers show damage values
 	- diverse ability recharge bars now match the location of their ability button
 	- leader formations & commands work for more than 20 selected leaders
+	- leader formations now work when cavalry is selected and only affects non-cavalry
 - StringTableTexts:
 	- de:
 		- erec ability TT typo
